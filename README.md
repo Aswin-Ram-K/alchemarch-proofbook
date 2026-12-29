@@ -2,9 +2,29 @@
 
 I work on a private agent runtime. If an agent produces a change and a test passes, how can a reviewer tell whether the test covered the change they are about to accept?
 
-My first case study follows that question through a small example you can run in under a minute. Try changing the candidate after verification. The passing result becomes stale even if the new candidate looks plausible.
+These short Python examples isolate two ways an agent workflow can fail. Each uses fictional data and runs offline with Python 3.10 or later.
+
+| Example | What you can verify | Tests |
+|---|---|---|
+| [01 · Revision review](examples/01-revision-review/) | Change the request or inventory after a check and the earlier result becomes unusable. | 7 |
+| [02 · Replay-safe intake](examples/02-replay-safe-intake/) | Interrupt a delivery after the inventory update. Replay it and check that the count stays at eight. | 6 |
+
+Run both suites from the repository root.
+
+```sh
+python3 -B -m unittest -v
+python3 -B -m unittest discover -s examples/02-replay-safe-intake -v
+```
+
+The examples demonstrate the stated behavior locally. They do not certify a private deployment.
 
 [Engineering record](RECORD.md) · [What the checks establish](PROOF.md)
+
+[![Watch a 24-second walkthrough of the public example](media/review.png)](https://github.com/Aswin-Ram-K/alchemarch-proofbook/blob/main/media/review.mp4)
+
+[Watch the walkthrough](https://github.com/Aswin-Ram-K/alchemarch-proofbook/blob/main/media/review.mp4) · [Read the test cases](test_demo.py) · [More engineering work](https://github.com/Aswin-Ram-K)
+
+The walkthrough visualizes output from this public example. It uses fictional records and contains no footage of the private system.
 
 ## Revision-bound review
 
